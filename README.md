@@ -1249,4 +1249,8 @@ Use any solution here to learn — never submit it directly to judges.
 |  |
 | ------- |
 | [1401-circle-and-rectangle-overlapping](https://github.com/Niladri035/Binary_Brain-DSA_SOLUTION-/tree/master/1401-circle-and-rectangle-overlapping) |
+## Boyer–Moore Majority Vote Algorithm
+|  |
+| ------- |
+| [0169-majority-element](https://github.com/Niladri035/Binary_Brain-DSA_SOLUTION-/tree/master/0169-majority-element) |
 <!---LeetCode Topics End-->
