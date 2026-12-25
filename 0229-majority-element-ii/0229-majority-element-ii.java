@@ -1,44 +1,59 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        int count1=0, el1=0;
-        int count2=0, el2=0;
-        for(int i=0;i<nums.length;i++){
-            if(count1==0 && nums[i]!=el2){
-                count1=1;
-                el1=nums[i];
-            }
-            else if(count2==0 && nums[i]!=el1){
-                count2=1;
-                el2=nums[i];
-            }
-            else if(el1==nums[i]){
+        
+        int candidate1 = 0;
+        int candidate2 = 0;
+
+        int count1 = 0;
+        int count2 = 0;
+
+        // Phase 1: Find potential candidates
+        for (int num : nums) {
+
+            if (num == candidate1) {
                 count1++;
             }
-            else if(el2==nums[i]){
+            else if (num == candidate2) {
                 count2++;
             }
-            else{
+            else if (count1 == 0) {
+                candidate1 = num;
+                count1 = 1;
+            }
+            else if (count2 == 0) {
+                candidate2 = num;
+                count2 = 1;
+            }
+            else {
                 count1--;
                 count2--;
             }
         }
-        List<Integer> result=new ArrayList<>();
-        int div=nums.length/3;
-        count1=0;
-        count2=0;
-        for (int i = 0; i < nums.length; i++) {
-            if (el1 == nums[i]) {
+
+        // Phase 2: Verify candidates
+        count1 = 0;
+        count2 = 0;
+
+        for (int num : nums) {
+
+            if (num == candidate1) {
                 count1++;
-            } else if (el2 == nums[i]) {
+            }
+            else if (num == candidate2) {
                 count2++;
             }
         }
-        if(count1>div){
-            result.add(el1);
+
+        List<Integer> result = new ArrayList<>();
+
+        if (count1 > nums.length / 3) {
+            result.add(candidate1);
         }
-        if(count2>div){
-            result.add(el2);
+
+        if (count2 > nums.length / 3) {
+            result.add(candidate2);
         }
+
         return result;
     }
 }
